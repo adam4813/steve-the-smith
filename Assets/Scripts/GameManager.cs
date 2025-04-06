@@ -37,8 +37,8 @@ public class GameManager : MonoBehaviour
             oreCounts[ore] = 0;
         }
         oreList.Init();
-        SetDurability(initialDurability);
         SetMaxDurability(initialDurability);
+        SetDurability(initialDurability);
     }
 
     public void AddOre(OreScriptableObject oreScriptableObject, int i)

@@ -6,6 +6,8 @@ using UnityEngine.Tilemaps;
 public class Pickaxe : MonoBehaviour
 {
     private const int StoneHardness = 1;
+    private const int SideEdge = 8;
+    private const int TopEdge = 4;
     [SerializeField] private float cooldown = 0.5f;
     [SerializeField] private Tilemap stoneMap;
     [SerializeField] private Tilemap oreMap;
@@ -16,14 +18,7 @@ public class Pickaxe : MonoBehaviour
     private void Start()
     {
         playerMovement = GetComponentInParent<PlayerMovement>();
-        GameManager.Instance.OresList.ForEach(ore =>
-        {
-            var tile = ore.tile;
-            if (tile != null)
-            {
-                tileToOreMap[tile] = ore;
-            }
-        });
+        GameManager.Instance.OresList.ForEach(ore => { tileToOreMap[ore.tile] = ore; });
     }
 
     private Vector3Int GetHorizontalTilePosition()
@@ -51,6 +46,11 @@ public class Pickaxe : MonoBehaviour
 
     private TileBase GetTargetTile(Vector3Int tilePosition)
     {
+        if (tilePosition.x is >= SideEdge or < -SideEdge || tilePosition.y >= TopEdge)
+        {
+            return null;
+        }
+
         return oreMap.GetTile(tilePosition) ?? stoneMap.GetTile(tilePosition);
     }
 
