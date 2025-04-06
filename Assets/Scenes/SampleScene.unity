@@ -577,11 +577,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c776afc9ccb01246a741c50ccb2572b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  width: 16
+  width: 20
   height: 256
-  tilemap: {fileID: 1093150276}
-  backgroundTile: {fileID: 11400000, guid: 333856db8baad1440904f871b0fcecb2, type: 2}
-  stoneTile: {fileID: 11400000, guid: 5c01816eff70b3548b9064c4421896ef, type: 2}
+  backgroundTilemap: {fileID: 2066060687}
+  stoneTilemap: {fileID: 1093150276}
+  oreTilemap: {fileID: 1676917011}
+  backgroundTile: {fileID: 11400000, guid: f986b183c376af0468dcf5504bfdc302, type: 2}
+  stoneTile: {fileID: 11400000, guid: a772a9039e5373546b018673b106bb99, type: 2}
+  caveEntranceTop: 10
+  caveEntranceBottom: 4
 --- !u!1 &676496756
 GameObject:
   m_ObjectHideFlags: 0
@@ -11531,6 +11535,10 @@ PrefabInstance:
       propertyPath: oreList
       value: 
       objectReference: {fileID: 290531116}
+    - target: {fileID: 152007490340507181, guid: 458f5201158cd0c4c9a20efbf1e234c2, type: 3}
+      propertyPath: perlinNoiseMap
+      value: 
+      objectReference: {fileID: 634734312}
     - target: {fileID: 152007490340507181, guid: 458f5201158cd0c4c9a20efbf1e234c2, type: 3}
       propertyPath: durabilityMeter
       value: 

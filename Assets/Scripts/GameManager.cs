@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private List<OreScriptableObject> ores;
     [SerializeField] private int initialDurability = 100;
     [SerializeField] private PlayerMovement player;
+    [SerializeField] private PerlinNoiseMap perlinNoiseMap;
     private Dictionary<OreScriptableObject, int> oreCounts;
 
     private int maxDurability;
@@ -33,6 +34,9 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        player.gameObject.SetActive(false);
+        spawnPoint = player.transform.position;
+
         oreCounts = new Dictionary<OreScriptableObject, int>();
         foreach (var ore in ores)
         {
@@ -41,7 +45,10 @@ public class GameManager : MonoBehaviour
         oreList.Init();
         SetMaxDurability(initialDurability);
         SetDurability(initialDurability);
-        spawnPoint = player.transform.position;
+
+        perlinNoiseMap.Init();
+
+        player.gameObject.SetActive(true);
     }
 
     public void AddOre(OreScriptableObject oreScriptableObject, int i)
