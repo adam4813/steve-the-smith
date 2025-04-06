@@ -47,7 +47,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cf0ed1dca644da4693ee12f75240fc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ores: []
   cooldown: 0.5
   stoneMap: {fileID: 0}
   oreMap: {fileID: 0}
