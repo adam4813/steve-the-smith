@@ -5,6 +5,7 @@ using UnityEngine.Tilemaps;
 [RequireComponent(typeof(Collider2D))]
 public class Pickaxe : MonoBehaviour
 {
+    private const int StoneHardness = 1;
     [SerializeField] private float cooldown = 0.5f;
     [SerializeField] private Tilemap stoneMap;
     [SerializeField] private Tilemap oreMap;
@@ -73,16 +74,32 @@ public class Pickaxe : MonoBehaviour
             return;
         }
 
+        if (StoneHardness > GameManager.Instance.GetDurability())
+        {
+            Debug.Log("Pickaxe broke!");
+            return;
+        }
+
         var tile = GetTargetTile(tilePosition);
         if (!tile) return;
 
+        var durabilityRequired = StoneHardness;
+
         if (tileToOreMap.TryGetValue(tile, out var oreScriptableObject))
         {
-            Debug.Log($"Collected {oreScriptableObject.oreName}");
+            if (oreScriptableObject.hardness > GameManager.Instance.GetDurability())
+            {
+                Debug.Log("Pickaxe broke!");
+                return;
+            }
+
             GameManager.Instance.AddOre(oreScriptableObject, 1);
             oreMap.SetTile(tilePosition, null);
+
+            durabilityRequired = oreScriptableObject.hardness;
         }
 
+        GameManager.Instance.SetDurability(GameManager.Instance.GetDurability() - durabilityRequired);
         stoneMap.SetTile(tilePosition, null);
     }
 }

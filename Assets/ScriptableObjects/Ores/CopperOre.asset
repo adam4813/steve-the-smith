@@ -16,6 +16,6 @@ MonoBehaviour:
   oreSprite: {fileID: -8939347038330773075, guid: e90acf264ea902c4fb766185add4cabf, type: 3}
   oreValue: 5
   requiredMineDepth: 0
-  hardness: 1
+  hardness: 2
   spawnChance: 0.2
   tile: {fileID: 11400000, guid: 80e4e7d113217284ba131009f73c9c27, type: 2}
