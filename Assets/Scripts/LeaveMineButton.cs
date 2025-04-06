@@ -4,8 +4,9 @@ using UnityEngine.UI;
 public class LeaveMineButton : MonoBehaviour
 {
     [SerializeField] private Button leaveMineButton;
-    void Start()
+
+    private void Start()
     {
-        leaveMineButton.onClick.AddListener(GameManager.Instance.LeaveMine);
+        leaveMineButton.onClick.AddListener(SceneSwitcher.Instance.GoToShop);
     }
 }

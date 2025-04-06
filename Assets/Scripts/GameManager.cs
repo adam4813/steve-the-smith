@@ -81,14 +81,23 @@ public class GameManager : MonoBehaviour
 
     public void InitGameUI()
     {
-        UIManager.Instance.OreList.Init();
-        SetMaxDurability(initialDurability);
-        SetDurability(initialDurability);
+        if (UIManager.Instance.OreList)
+        {
+            UIManager.Instance.OreList.Init();
+        }
+
+        if (UIManager.Instance.DurabilityMeter)
+        {
+            SetMaxDurability(initialDurability);
+            SetDurability(initialDurability);
+        }
     }
 
     public void InitMine()
     {
         player = FindFirstObjectByType<PlayerMovement>();
+        if (!player) return;
+
         player.gameObject.SetActive(false);
         spawnPoint = player.transform.position;
         //perlinNoiseMap.Init();
