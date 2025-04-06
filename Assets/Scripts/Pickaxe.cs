@@ -5,7 +5,6 @@ using UnityEngine.Tilemaps;
 [RequireComponent(typeof(Collider2D))]
 public class Pickaxe : MonoBehaviour
 {
-    [SerializeField] private List<OreScriptableObject> ores;
     [SerializeField] private float cooldown = 0.5f;
     [SerializeField] private Tilemap stoneMap;
     [SerializeField] private Tilemap oreMap;
@@ -16,7 +15,7 @@ public class Pickaxe : MonoBehaviour
     private void Start()
     {
         playerMovement = GetComponentInParent<PlayerMovement>();
-        ores.ForEach(ore =>
+        GameManager.Instance.OresList.ForEach(ore =>
         {
             var tile = ore.tile;
             if (tile != null)
@@ -80,6 +79,7 @@ public class Pickaxe : MonoBehaviour
         if (tileToOreMap.TryGetValue(tile, out var oreScriptableObject))
         {
             Debug.Log($"Collected {oreScriptableObject.oreName}");
+            GameManager.Instance.AddOre(oreScriptableObject, 1);
             oreMap.SetTile(tilePosition, null);
         }
 
