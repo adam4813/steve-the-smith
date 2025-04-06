@@ -9,10 +9,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private DurabilityMeter durabilityMeter;
     [SerializeField] private List<OreScriptableObject> ores;
     [SerializeField] private int initialDurability = 100;
+    [SerializeField] private PlayerMovement player;
     private Dictionary<OreScriptableObject, int> oreCounts;
 
     private int maxDurability;
     private int durability;
+    private Vector3 spawnPoint;
 
     public List<OreScriptableObject> OresList => ores;
 
@@ -39,6 +41,7 @@ public class GameManager : MonoBehaviour
         oreList.Init();
         SetMaxDurability(initialDurability);
         SetDurability(initialDurability);
+        spawnPoint = player.transform.position;
     }
 
     public void AddOre(OreScriptableObject oreScriptableObject, int i)
@@ -68,5 +71,10 @@ public class GameManager : MonoBehaviour
     public int GetDurability()
     {
         return durability;
+    }
+
+    public void LeaveMine()
+    {
+        player.transform.position = spawnPoint;
     }
 }
