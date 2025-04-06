@@ -252,17 +252,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1935231427912409394, guid: 7637d426f1c7dad4c86876a97a98d00c, type: 3}
   m_PrefabInstance: {fileID: 7903473279470686076}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &459851139 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5297977020138439684, guid: 7637d426f1c7dad4c86876a97a98d00c, type: 3}
-  m_PrefabInstance: {fileID: 7903473279470686076}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b405820329905f4d8af8f7a8b9bed9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -433,6 +422,52 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!1 &537892204
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 537892206}
+  - component: {fileID: 537892205}
+  m_Layer: 0
+  m_Name: UIManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &537892205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 537892204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15eb4d74edd05964d8a331b4875517c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  durabilityMeter: {fileID: 539843720}
+  oreList: {fileID: 290531116}
+--- !u!4 &537892206
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 537892204}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &539843716 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7416443709899784887, guid: 645d020742904d943b7e55db192c6756, type: 3}
@@ -11369,6 +11404,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8363438101277311046, guid: 645d020742904d943b7e55db192c6756, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8363438101277311046, guid: 645d020742904d943b7e55db192c6756, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8363438101277311046, guid: 645d020742904d943b7e55db192c6756, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8363438101277311046, guid: 645d020742904d943b7e55db192c6756, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8744890741957365239, guid: 645d020742904d943b7e55db192c6756, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -11528,21 +11579,9 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 152007490340507181, guid: 458f5201158cd0c4c9a20efbf1e234c2, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 459851139}
-    - target: {fileID: 152007490340507181, guid: 458f5201158cd0c4c9a20efbf1e234c2, type: 3}
-      propertyPath: oreList
-      value: 
-      objectReference: {fileID: 290531116}
-    - target: {fileID: 152007490340507181, guid: 458f5201158cd0c4c9a20efbf1e234c2, type: 3}
       propertyPath: perlinNoiseMap
       value: 
       objectReference: {fileID: 634734312}
-    - target: {fileID: 152007490340507181, guid: 458f5201158cd0c4c9a20efbf1e234c2, type: 3}
-      propertyPath: durabilityMeter
-      value: 
-      objectReference: {fileID: 539843720}
     - target: {fileID: 4105827634177114652, guid: 458f5201158cd0c4c9a20efbf1e234c2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -12011,3 +12050,4 @@ SceneRoots:
   - {fileID: 6365019545074078650}
   - {fileID: 1411681956}
   - {fileID: 1397205375}
+  - {fileID: 537892206}

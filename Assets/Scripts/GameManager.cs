@@ -5,17 +5,15 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    [SerializeField] private OreList oreList;
-    [SerializeField] private DurabilityMeter durabilityMeter;
     [SerializeField] private List<OreScriptableObject> ores;
     [SerializeField] private int initialDurability = 100;
-    [SerializeField] private PlayerMovement player;
     [SerializeField] private PerlinNoiseMap perlinNoiseMap;
-    private Dictionary<OreScriptableObject, int> oreCounts;
 
+    private Dictionary<OreScriptableObject, int> oreCounts;
+    private PlayerMovement player;
+    private Vector3 spawnPoint;
     private int maxDurability;
     private int durability;
-    private Vector3 spawnPoint;
 
     public List<OreScriptableObject> OresList => ores;
 
@@ -34,28 +32,24 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        player.gameObject.SetActive(false);
-        spawnPoint = player.transform.position;
-
         oreCounts = new Dictionary<OreScriptableObject, int>();
         foreach (var ore in ores)
         {
             oreCounts[ore] = 0;
         }
-        oreList.Init();
-        SetMaxDurability(initialDurability);
-        SetDurability(initialDurability);
 
-        perlinNoiseMap.Init();
-
-        player.gameObject.SetActive(true);
+        if (UIManager.Instance != null)
+        {
+            InitGameUI();
+            InitMine();
+        }
     }
 
     public void AddOre(OreScriptableObject oreScriptableObject, int i)
     {
         oreCounts[oreScriptableObject] += i;
 
-        oreList.UpdateOreCount(oreScriptableObject, oreCounts[oreScriptableObject]);
+        UIManager.Instance.OreList.UpdateOreCount(oreScriptableObject, oreCounts[oreScriptableObject]);
     }
 
     public int GetOreCount(OreScriptableObject ore)
@@ -66,13 +60,13 @@ public class GameManager : MonoBehaviour
     public void SetMaxDurability(int newMaxDurability)
     {
         maxDurability = newMaxDurability;
-        durabilityMeter.SetMaxDurability(newMaxDurability);
+        UIManager.Instance.DurabilityMeter.SetMaxDurability(newMaxDurability);
     }
 
     public void SetDurability(int newDurability)
     {
         durability = newDurability;
-        durabilityMeter.SetDurability(newDurability);
+        UIManager.Instance.DurabilityMeter.SetDurability(newDurability);
     }
 
     public int GetDurability()
@@ -83,5 +77,21 @@ public class GameManager : MonoBehaviour
     public void LeaveMine()
     {
         player.transform.position = spawnPoint;
+    }
+
+    public void InitGameUI()
+    {
+        UIManager.Instance.OreList.Init();
+        SetMaxDurability(initialDurability);
+        SetDurability(initialDurability);
+    }
+
+    public void InitMine()
+    {
+        player = FindFirstObjectByType<PlayerMovement>();
+        player.gameObject.SetActive(false);
+        spawnPoint = player.transform.position;
+        //perlinNoiseMap.Init();
+        player.gameObject.SetActive(true);
     }
 }
