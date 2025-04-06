@@ -79,7 +79,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        isGrounded = collision.contacts[0].normal.y > 0.5f;
+        isGrounded = collision.contacts.Length > 0 && collision.contacts[0].normal.y > 0.5f;
     }
 
     public bool IsFacingRight()
