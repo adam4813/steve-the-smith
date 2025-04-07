@@ -15,4 +15,6 @@ MonoBehaviour:
   ingotName: Iron Ingot
   ingotSprite: {fileID: 6661104518822915600, guid: e90acf264ea902c4fb766185add4cabf, type: 3}
   ingotValue: 50
-  oreCount: 3
+  ingredients:
+  - ore: {fileID: 11400000, guid: efef7239dde4c7c46a288b62a49f448c, type: 2}
+    amount: 5

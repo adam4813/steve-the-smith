@@ -50,8 +50,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3578b616a15c8bd418a2b165b681e770, type: 2}
   - {fileID: 11400000, guid: efef7239dde4c7c46a288b62a49f448c, type: 2}
   - {fileID: 11400000, guid: 79862fa3972d81c4c8594d671486c3cb, type: 2}
+  ingots:
+  - {fileID: 11400000, guid: 8405ac512a1863141a46d6d4231b03ad, type: 2}
+  - {fileID: 11400000, guid: eeb1679f99699aa40a4850e68807ffb3, type: 2}
+  - {fileID: 11400000, guid: fadb0d04f6b9b3f43be37f2ed61ec194, type: 2}
+  - {fileID: 11400000, guid: 5ba55e22b9d01134385808271de33ce1, type: 2}
   initialDurability: 100
-  perlinNoiseMap: {fileID: 0}
 --- !u!114 &3224548728090237737
 MonoBehaviour:
   m_ObjectHideFlags: 0

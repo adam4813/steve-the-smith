@@ -19,8 +19,21 @@ public class SmeltPanel : MonoBehaviour
         var selectedOre = oreSelectList.SelectedOreButton?.OreSo;
         if (selectedOre == null) return;
 
-        GameManager.Instance.SmeltOre(selectedOre);
-        ShopUIManager.Instance.OreList.UpdateOreCount(selectedOre);
-        oreSelectList.UpdateOreSelectButton(selectedOre);
+        var ingotSo = GameManager.Instance.IngotsList.Find(ingotSo =>
+            ingotSo.ingredients.Exists(ingredient => ingredient.ore == selectedOre));
+
+        if (ingotSo == null) return;
+
+        if (!ingotSo.ingredients.TrueForAll(ingredient =>
+                ingredient.amount <= GameManager.Instance.GetOreCount(ingredient.ore))) return;
+
+        GameManager.Instance.AddIngot(ingotSo, 1);
+        ingotSo.ingredients.ForEach(ingredient =>
+        {
+            GameManager.Instance.RemoveOre(ingredient.ore, ingredient.amount);
+            UIManager.Instance.OreList.UpdateOreCount(ingredient.ore);
+            UIManager.Instance.IngotList.UpdateIngotCount(ingotSo);
+            oreSelectList.UpdateOreSelectButton(ingredient.ore);
+        });
     }
 }

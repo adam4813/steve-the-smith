@@ -6,15 +6,16 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [SerializeField] private List<OreScriptableObject> ores;
+    [SerializeField] private List<IngotScriptableObject> ingots;
     [SerializeField] private int initialDurability = 100;
 
     private Dictionary<OreScriptableObject, int> oreCounts;
-    private PlayerMovement player;
-    private Vector3 spawnPoint;
+    private Dictionary<IngotScriptableObject, int> ingotCounts;
     private int maxDurability;
     private int durability;
 
     public List<OreScriptableObject> OresList => ores;
+    public List<IngotScriptableObject> IngotsList => ingots;
 
     private void Awake()
     {
@@ -31,10 +32,18 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        durability = initialDurability;
+        maxDurability = initialDurability;
         oreCounts = new Dictionary<OreScriptableObject, int>();
         foreach (var ore in ores)
         {
             oreCounts[ore] = 0;
+        }
+
+        ingotCounts = new Dictionary<IngotScriptableObject, int>();
+        foreach (var ingot in ingots)
+        {
+            ingotCounts[ingot] = 0;
         }
 
         if (UIManager.Instance != null)
@@ -51,9 +60,30 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.OreList.UpdateOreCount(oreScriptableObject);
     }
 
+    public void RemoveOre(OreScriptableObject oreScriptableObject, int i)
+    {
+        oreCounts[oreScriptableObject] -= i;
+        UIManager.Instance.OreList.UpdateOreCount(oreScriptableObject);
+    }
+
     public int GetOreCount(OreScriptableObject ore)
     {
         return oreCounts[ore];
+    }
+
+    public void AddIngot(IngotScriptableObject ingotScriptableObject, int i)
+    {
+        ingotCounts[ingotScriptableObject] += i;
+    }
+
+    public int GetIngotCount(IngotScriptableObject ingot)
+    {
+        return ingotCounts[ingot];
+    }
+
+    public void RemoveIngot(IngotScriptableObject ingotScriptableObject, int i)
+    {
+        ingotCounts[ingotScriptableObject] -= i;
     }
 
     public void SetMaxDurability(int newMaxDurability)
@@ -73,11 +103,6 @@ public class GameManager : MonoBehaviour
         return durability;
     }
 
-    public void LeaveMine()
-    {
-        player.transform.position = spawnPoint;
-    }
-
     public void InitGameUI()
     {
         if (UIManager.Instance.OreList)
@@ -85,27 +110,25 @@ public class GameManager : MonoBehaviour
             UIManager.Instance.OreList.Init();
         }
 
+        if (UIManager.Instance.IngotList)
+        {
+            UIManager.Instance.IngotList.Init();
+        }
+
         if (UIManager.Instance.DurabilityMeter)
         {
-            SetMaxDurability(initialDurability);
-            SetDurability(initialDurability);
+            SetMaxDurability(maxDurability);
+            SetDurability(durability);
         }
     }
 
     public void InitMine()
     {
-        player = FindFirstObjectByType<PlayerMovement>();
+        var player = FindFirstObjectByType<PlayerMovement>();
         if (!player) return;
 
         player.gameObject.SetActive(false);
-        spawnPoint = player.transform.position;
         PerlinNoiseMap.Instance.Init();
         player.gameObject.SetActive(true);
-    }
-
-    public void SmeltOre(OreScriptableObject selectedOre)
-    {
-        Debug.Log($"Smelting {selectedOre.name}");
-        oreCounts[selectedOre] -= 1;
     }
 }

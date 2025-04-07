@@ -15,4 +15,6 @@ MonoBehaviour:
   ingotName: Blurite Ingot
   ingotSprite: {fileID: 5842089670541304131, guid: e90acf264ea902c4fb766185add4cabf, type: 3}
   ingotValue: 100
-  oreCount: 2
+  ingredients:
+  - ore: {fileID: 11400000, guid: 06ba3615db8b4f04aa34a33cd84ffea3, type: 2}
+    amount: 2

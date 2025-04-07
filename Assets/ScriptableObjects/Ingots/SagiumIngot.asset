@@ -15,4 +15,6 @@ MonoBehaviour:
   ingotName: Sagium Ingot
   ingotSprite: {fileID: 1256479620527678709, guid: e90acf264ea902c4fb766185add4cabf, type: 3}
   ingotValue: 500
-  oreCount: 2
+  ingredients:
+  - ore: {fileID: 11400000, guid: 79862fa3972d81c4c8594d671486c3cb, type: 2}
+    amount: 2

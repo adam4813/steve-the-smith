@@ -6,9 +6,6 @@ public class ShopUIManager : MonoBehaviour
 
     [SerializeField] private GameObject panels;
     [SerializeField] private SmeltPanel smeltPanel;
-    [SerializeField] private OreList oreList;
-
-    public OreList OreList => oreList;
 
     private void Awake()
     {

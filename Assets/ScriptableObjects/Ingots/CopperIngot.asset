@@ -15,4 +15,6 @@ MonoBehaviour:
   ingotName: Copper Ingot
   ingotSprite: {fileID: 6775540692180413199, guid: e90acf264ea902c4fb766185add4cabf, type: 3}
   ingotValue: 10
-  oreCount: 4
+  ingredients:
+  - ore: {fileID: 11400000, guid: 3578b616a15c8bd418a2b165b681e770, type: 2}
+    amount: 5
