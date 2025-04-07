@@ -15,7 +15,7 @@ MonoBehaviour:
   oreName: Sagium Ore
   oreSprite: {fileID: 7769921809703157389, guid: e90acf264ea902c4fb766185add4cabf, type: 3}
   oreValue: 500
-  requiredMineDepth: 30
+  requiredMineDepth: 100
   hardness: 20
   spawnChance: 0.01
   tile: {fileID: 11400000, guid: 39c05a5f949be444fad8a7414a42d2e4, type: 2}

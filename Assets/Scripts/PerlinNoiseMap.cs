@@ -1,4 +1,4 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
@@ -15,7 +15,8 @@ public class PerlinNoiseMap : MonoBehaviour
     [SerializeField] private TileBase stoneTile; // Tile to use for the foreground
     [SerializeField] private int caveEntranceTop = 10; // Height of the cave entrance
     [SerializeField] private int caveEntranceBottom = 4; // Height of the cave entrance
-    [SerializeField, Range(0, 1)] private float modifier = 0.4f; // Modifier for the Perlin noise function
+    [SerializeField, Range(0, 1)] private float stoneModifier = 0.4f; // Modifier for the Perlin noise function
+    [SerializeField, Range(0, 1)] private float oreModifier = 0.4f; // Modifier for the Perlin noise function
 
     private void Awake()
     {
@@ -31,31 +32,59 @@ public class PerlinNoiseMap : MonoBehaviour
 
     public void Init()
     {
+        ClearTilemaps();
+
         GenerateBackgroundLayer();
         GenerateCaveEntrance();
-        GenerateNoiseMap();
-
-        FillStoneTile(0, -width / 2, width / 2);
+        GenerateStoneLayer();
+        GenerateOreLayer();
     }
 
-    private void GenerateNoiseMap()
+    private void ClearTilemaps()
     {
-        var seed = Random.Range(-10000, 100000);
-        var map = new int[width][];
-        for (var index = 0; index < width; index++)
-        {
-            map[index] = new int[height];
-        }
+        stoneTilemap.ClearAllTiles();
+        oreTilemap.ClearAllTiles();
+        backgroundTilemap.ClearAllTiles();
+    }
 
-        for (var x = 0; x < width; x++)
+    private void GenerateOreLayer()
+    {
+        var map = GenerateNoiseMap(oreModifier, .65f);
+        var halfWidth = width / 2;
+
+        for (var y = 0; y < height; y++)
         {
-            for (var y = 0; y < height; y++)
+            var row = -y + caveEntranceBottom;
+
+            for (var x = 3; x < width - 3; x++)
             {
-                var sample = Mathf.PerlinNoise(x * modifier + seed, y * modifier + seed);
-                map[x][y] = Mathf.RoundToInt(sample * 1.2f ) == 1 ? 2 : 1;
+                var position = new Vector3Int(x - halfWidth, row, 0);
+                if (map[x][y] != 2 || !stoneTilemap.HasTile(position)) continue;
+
+                var availableOres = GameManager.Instance.OresList.FindAll(oreSo => oreSo.requiredMineDepth <= -row);
+                if (availableOres.Count == 0)
+                {
+                    continue; // No ores available for this depth
+                }
+
+                var weightedList = new List<OreScriptableObject>();
+                foreach (var oreSo in availableOres)
+                {
+                    for (var i = 0; i < oreSo.spawnChance * 100; i++)
+                    {
+                        weightedList.Add(oreSo);
+                    }
+                }
+
+                var randomOre = weightedList[Random.Range(0, weightedList.Count)];
+                oreTilemap.SetTile(position, randomOre.tile);
             }
         }
+    }
 
+    private void GenerateStoneLayer()
+    {
+        var map = GenerateNoiseMap(stoneModifier);
         var halfWidth = width / 2;
         var landingRow = caveEntranceBottom - 3;
 
@@ -65,7 +94,7 @@ public class PerlinNoiseMap : MonoBehaviour
             FillStoneTile(row, -halfWidth, -halfWidth + 3);
             FillStoneTile(row, halfWidth - 3, halfWidth);
 
-            if (row >= landingRow - 1) // Don't generate the top 2 rows, so the player has a landing spot
+            if (row > landingRow) // Don't generate the top few rows, so the player has a landing spot
             {
                 continue;
             }
@@ -83,10 +112,29 @@ public class PerlinNoiseMap : MonoBehaviour
         FillStoneTile(landingRow, -2, 2);
     }
 
+    private int[][] GenerateNoiseMap(float modifier, float amplifier = 1.2f)
+    {
+        var seed = Random.Range(-10000, 100000);
+        var map = new int[width][];
+        for (var index = 0; index < width; index++)
+        {
+            map[index] = new int[height];
+        }
+
+        for (var x = 0; x < width; x++)
+        {
+            for (var y = 0; y < height; y++)
+            {
+                var sample = Mathf.PerlinNoise(x * modifier + seed, y * modifier + seed);
+                map[x][y] = Mathf.RoundToInt(sample * amplifier) == 1 ? 2 : 1;
+            }
+        }
+
+        return map;
+    }
+
     private void GenerateBackgroundLayer()
     {
-        backgroundTilemap.ClearAllTiles();
-
         for (var y = -caveEntranceTop; y < height; y++)
         {
             for (var x = -width / 2; x < width / 2; x++)
@@ -106,8 +154,6 @@ public class PerlinNoiseMap : MonoBehaviour
 
     private void GenerateCaveEntrance()
     {
-        stoneTilemap.ClearAllTiles();
-
         var halfWidth = width / 2;
 
         for (var y = caveEntranceBottom; y <= caveEntranceTop; y++)

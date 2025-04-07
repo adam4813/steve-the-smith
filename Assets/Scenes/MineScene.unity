@@ -621,7 +621,8 @@ MonoBehaviour:
   stoneTile: {fileID: 11400000, guid: a772a9039e5373546b018673b106bb99, type: 2}
   caveEntranceTop: 10
   caveEntranceBottom: 4
-  modifier: 0.4
+  stoneModifier: 0.4
+  oreModifier: 0.9
 --- !u!1 &676496756
 GameObject:
   m_ObjectHideFlags: 0

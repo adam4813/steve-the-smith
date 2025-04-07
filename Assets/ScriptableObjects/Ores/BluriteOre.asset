@@ -15,7 +15,7 @@ MonoBehaviour:
   oreName: Blurite Ore
   oreSprite: {fileID: 8742293464101568919, guid: e90acf264ea902c4fb766185add4cabf, type: 3}
   oreValue: 100
-  requiredMineDepth: 20
+  requiredMineDepth: 50
   hardness: 10
   spawnChance: 0.05
   tile: {fileID: 11400000, guid: 0af9b87092a8d2f40ac1d59b16b766a6, type: 2}

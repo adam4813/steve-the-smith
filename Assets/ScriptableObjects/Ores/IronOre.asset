@@ -15,7 +15,7 @@ MonoBehaviour:
   oreName: Iron Ore
   oreSprite: {fileID: -3897337317463965546, guid: e90acf264ea902c4fb766185add4cabf, type: 3}
   oreValue: 10
-  requiredMineDepth: 5
+  requiredMineDepth: 20
   hardness: 5
   spawnChance: 0.2
   tile: {fileID: 11400000, guid: 381f4de84b01e8f49931b78f4d5144ef, type: 2}
