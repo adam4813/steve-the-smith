@@ -12,10 +12,12 @@ public class OreCount : MonoBehaviour
     {
         oreScriptableObject = ore;
         oreImage.sprite = ore.oreSprite;
+        UpdateOreCount();
     }
 
-    public void UpdateOreCount(int count)
+    public void UpdateOreCount()
     {
-        oreCountText.text = count.ToString();
+        var oreCount = GameManager.Instance.GetOreCount(oreScriptableObject);
+        oreCountText.text = oreCount.ToString();
     }
 }

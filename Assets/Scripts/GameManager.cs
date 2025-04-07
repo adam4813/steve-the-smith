@@ -49,7 +49,7 @@ public class GameManager : MonoBehaviour
     {
         oreCounts[oreScriptableObject] += i;
 
-        UIManager.Instance.OreList.UpdateOreCount(oreScriptableObject, oreCounts[oreScriptableObject]);
+        UIManager.Instance.OreList.UpdateOreCount(oreScriptableObject);
     }
 
     public int GetOreCount(OreScriptableObject ore)
@@ -102,5 +102,11 @@ public class GameManager : MonoBehaviour
         spawnPoint = player.transform.position;
         //perlinNoiseMap.Init();
         player.gameObject.SetActive(true);
+    }
+
+    public void SmeltOre(OreScriptableObject selectedOre)
+    {
+        Debug.Log($"Smelting {selectedOre.name}");
+        oreCounts[selectedOre] -= 1;
     }
 }

@@ -17,13 +17,21 @@ public class OreList : MonoBehaviour
         {
             var oreCount = Instantiate(oreCountPrefab, transform);
             oreCount.SetOreScriptableObject(ore);
-            oreCount.UpdateOreCount(GameManager.Instance.GetOreCount(ore));
+            oreCount.UpdateOreCount();
             oreCounts[ore] = oreCount;
         });
     }
 
-    public void UpdateOreCount(OreScriptableObject oreScriptableObject, int oreCount)
+    public void UpdateOreCount(OreScriptableObject oreScriptableObject)
     {
-        oreCounts[oreScriptableObject].UpdateOreCount(oreCount);
+        oreCounts[oreScriptableObject].UpdateOreCount();
+    }
+
+    public void UpdateOreCounts()
+    {
+        foreach (var oreSelectButton in oreCounts.Values)
+        {
+            oreSelectButton.UpdateOreCount();
+        }
     }
 }
