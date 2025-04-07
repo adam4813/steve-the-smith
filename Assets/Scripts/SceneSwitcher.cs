@@ -41,6 +41,7 @@ public class SceneSwitcher : MonoBehaviour
 
     private IEnumerator LoadMineScene()
     {
+        GameManager.Instance.SaveState();
         var sceneLoaded = SceneManager.LoadSceneAsync(mineScene.Name);
 
         while (sceneLoaded is { isDone: false })
@@ -54,6 +55,7 @@ public class SceneSwitcher : MonoBehaviour
 
     private IEnumerator LoadMainMenuScene()
     {
+        GameManager.Instance.SaveState();
         var sceneLoaded = SceneManager.LoadSceneAsync(mainMenuScene.Name);
 
         while (sceneLoaded is { isDone: false })
@@ -64,12 +66,15 @@ public class SceneSwitcher : MonoBehaviour
 
     private IEnumerator LoadShopScene()
     {
-        var sceneLoaded =SceneManager.LoadSceneAsync(shopScene.Name);
+        GameManager.Instance.SetDurability(GameManager.Instance.MaxDurability);
+        GameManager.Instance.SaveState();
+        var sceneLoaded = SceneManager.LoadSceneAsync(shopScene.Name);
 
         while (sceneLoaded is { isDone: false })
         {
             yield return null;
         }
+
         GameManager.Instance.InitGameUI();
     }
 }

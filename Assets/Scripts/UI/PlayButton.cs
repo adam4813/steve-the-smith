@@ -9,7 +9,7 @@ public class PlayButton : MonoBehaviour
     {
         playButton.onClick.AddListener(() =>
         {
-            SceneSwitcher.Instance.GoToMine();
+            SceneSwitcher.Instance.GoToShop();
         });
     }
 }

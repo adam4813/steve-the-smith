@@ -12,12 +12,12 @@ public class GameManager : MonoBehaviour
 
     private Dictionary<OreScriptableObject, int> oreCounts;
     private Dictionary<IngotScriptableObject, int> ingotCounts;
-    private int maxDurability;
     private int durability;
 
     public List<OreScriptableObject> OresList => ores;
     public List<IngotScriptableObject> IngotsList => ingots;
     public int Money { get; private set; }
+    public int MaxDurability { get; private set; }
 
     private void Awake()
     {
@@ -35,7 +35,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         durability = initialDurability;
-        maxDurability = initialDurability;
+        MaxDurability = initialDurability;
         Money = initialMoney;
         oreCounts = new Dictionary<OreScriptableObject, int>();
         foreach (var ore in ores)
@@ -49,10 +49,44 @@ public class GameManager : MonoBehaviour
             ingotCounts[ingot] = 0;
         }
 
+        LoadState();
+
         if (UIManager.Instance != null)
         {
             InitGameUI();
             InitMine();
+        }
+    }
+
+    public void LoadState()
+    {
+        durability = PlayerPrefs.GetInt("durability", initialDurability);
+        MaxDurability = PlayerPrefs.GetInt("max durability", initialDurability);
+        Money = PlayerPrefs.GetInt("money", initialMoney);
+        foreach (var ore in ores)
+        {
+            oreCounts[ore] = PlayerPrefs.GetInt(ore.name, 0);
+        }
+
+        foreach (var ingot in ingots)
+        {
+            ingotCounts[ingot] = PlayerPrefs.GetInt(ingot.name, 0);
+        }
+    }
+
+    public void SaveState()
+    {
+        PlayerPrefs.SetInt("durability", durability);
+        PlayerPrefs.SetInt("max durability", MaxDurability);
+        PlayerPrefs.SetInt("money", Money);
+        foreach (var ore in ores)
+        {
+            PlayerPrefs.SetInt(ore.name, oreCounts[ore]);
+        }
+
+        foreach (var ingot in ingots)
+        {
+            PlayerPrefs.SetInt(ingot.name, ingotCounts[ingot]);
         }
     }
 
@@ -103,7 +137,7 @@ public class GameManager : MonoBehaviour
 
     public void SetMaxDurability(int newMaxDurability)
     {
-        maxDurability = newMaxDurability;
+        MaxDurability = newMaxDurability;
         UIManager.Instance.DurabilityMeter.SetMaxDurability(newMaxDurability);
     }
 
@@ -111,6 +145,14 @@ public class GameManager : MonoBehaviour
     {
         durability = newDurability;
         UIManager.Instance.DurabilityMeter.SetDurability(newDurability);
+        if (durability <= 0)
+        {
+            UIManager.Instance.DeathPanel.gameObject.SetActive(true);
+        }
+        else if ((float)durability / MaxDurability < 0.5f)
+        {
+            UIManager.Instance.DurabilityWarning.SetActive(true);
+        }
     }
 
     public int GetDurability()
@@ -132,13 +174,18 @@ public class GameManager : MonoBehaviour
 
         if (UIManager.Instance.DurabilityMeter)
         {
-            SetMaxDurability(maxDurability);
+            SetMaxDurability(MaxDurability);
             SetDurability(durability);
         }
 
         if (UIManager.Instance.MoneyCount)
         {
             UIManager.Instance.MoneyCount.SetMoney(Money);
+        }
+
+        if (UIManager.Instance.DeathPanel)
+        {
+            UIManager.Instance.DeathPanel.gameObject.SetActive(false);
         }
     }
 
