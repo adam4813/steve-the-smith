@@ -17,6 +17,7 @@ public class OreSelectList : MonoBehaviour
             oreSelectButton.SetOreScriptableObject(oreScriptableObject);
             oreSelectButton.OreButton.onClick.AddListener(() =>
             {
+                UIManager.Instance.PlayClickSound();
                 if (SelectedOreButton != null)
                 {
                     SelectedOreButton.SetSelected(false);

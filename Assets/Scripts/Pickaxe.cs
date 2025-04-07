@@ -12,6 +12,7 @@ public class Pickaxe : MonoBehaviour
     [SerializeField] private float cooldown = 0.5f;
     [SerializeField] private Tilemap stoneMap;
     [SerializeField] private Tilemap oreMap;
+    [SerializeField] private AudioSource pickaxeSound;
     private PlayerMovement playerMovement;
     private readonly Dictionary<TileBase, OreScriptableObject> tileToOreMap = new();
 
@@ -102,5 +103,7 @@ public class Pickaxe : MonoBehaviour
 
         GameManager.Instance.SetDurability(GameManager.Instance.GetDurability() - durabilityRequired);
         stoneMap.SetTile(tilePosition, null);
+
+        pickaxeSound.Play();
     }
 }

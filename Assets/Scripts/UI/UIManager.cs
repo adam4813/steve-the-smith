@@ -10,6 +10,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject durabilityWarning;
     [SerializeField] private PortalButton portalButton;
     [SerializeField] private SendOreToShopPanel sendOreToShopPanel;
+    [SerializeField] private AudioSource clickSound;
 
     public DurabilityMeter DurabilityMeter => durabilityMeter;
     public OreList OreList => oreList;
@@ -32,5 +33,9 @@ public class UIManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+    public void PlayClickSound()
+    {
+        clickSound.Play();
     }
 }

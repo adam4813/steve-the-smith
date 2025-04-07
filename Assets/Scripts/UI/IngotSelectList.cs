@@ -17,6 +17,7 @@ public class IngotSelectList : MonoBehaviour
             ingotSelectButton.SetIngotScriptableObject(ingotScriptableObject);
             ingotSelectButton.IngotButton.onClick.AddListener(() =>
             {
+                UIManager.Instance.PlayClickSound();
                 if (SelectedIngotButton != null)
                 {
                     SelectedIngotButton.SetSelected(false);

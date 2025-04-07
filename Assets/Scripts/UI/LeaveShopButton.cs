@@ -7,6 +7,10 @@ public class LeaveShopButton : MonoBehaviour
 
     private void Start()
     {
-        leaveShopButton.onClick.AddListener(SceneSwitcher.Instance.GoToMine);
+        leaveShopButton.onClick.AddListener(() =>
+        {
+            UIManager.Instance.PlayClickSound();
+            SceneSwitcher.Instance.GoToMine();
+        });
     }
 }

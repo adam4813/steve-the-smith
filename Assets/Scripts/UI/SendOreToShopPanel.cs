@@ -10,6 +10,7 @@ public class SendOreToShopPanel : MonoBehaviour
     {
         cancelButton.onClick.AddListener(() =>
         {
+            UIManager.Instance.PlayClickSound();
             gameObject.SetActive(false);
         });
 

@@ -7,6 +7,10 @@ public class OpenSmeltPanelButton : MonoBehaviour
 
     private void Start()
     {
-        button.onClick.AddListener(() => ShopUIManager.Instance.OpenSmelter());
+        button.onClick.AddListener(() =>
+        {
+            UIManager.Instance.PlayClickSound();
+            ShopUIManager.Instance.OpenSmelter();
+        });
     }
 }

@@ -10,8 +10,16 @@ public class SmeltPanel : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        cancelButton.onClick.AddListener(() => ShopUIManager.Instance.CloseSmelter());
-        smeltButton.onClick.AddListener(OnSmelt);
+        cancelButton.onClick.AddListener(() =>
+        {
+            UIManager.Instance.PlayClickSound();
+            ShopUIManager.Instance.CloseSmelter();
+        });
+        smeltButton.onClick.AddListener(() =>
+        {
+            UIManager.Instance.PlayClickSound();
+            OnSmelt();
+        });
     }
 
     private void OnSmelt()

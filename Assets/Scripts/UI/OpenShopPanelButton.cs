@@ -7,6 +7,10 @@ public class OpenShopPanelButton : MonoBehaviour
 
     private void Start()
     {
-        button.onClick.AddListener(() => ShopUIManager.Instance.OpenShop());
+        button.onClick.AddListener(() =>
+        {
+            UIManager.Instance.PlayClickSound();
+            ShopUIManager.Instance.OpenShop();
+        });
     }
 }

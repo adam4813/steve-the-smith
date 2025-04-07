@@ -6,6 +6,7 @@ public class PortalButton : MonoBehaviour
 {
     [SerializeField] private Button button;
     [SerializeField] private TMP_Text portalCount;
+    [SerializeField] private AudioSource portalSound;
 
     private int portalCountValue;
     private int usedPortalCount;
@@ -18,6 +19,7 @@ public class PortalButton : MonoBehaviour
             {
                 return;
             }
+            UIManager.Instance.PlayClickSound();
             UIManager.Instance.SendOreToShopPanel.gameObject.SetActive(true);
         });
     }
@@ -30,6 +32,7 @@ public class PortalButton : MonoBehaviour
 
     public void UseCharge()
     {
+        portalSound.Play();
         usedPortalCount++;
     }
 }

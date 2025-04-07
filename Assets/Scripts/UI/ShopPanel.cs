@@ -10,8 +10,16 @@ public class ShopPanel : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        cancelButton.onClick.AddListener(() => ShopUIManager.Instance.CloseShop());
-        sellButton.onClick.AddListener(OnSell);
+        cancelButton.onClick.AddListener(() =>
+        {
+            UIManager.Instance.PlayClickSound();
+            ShopUIManager.Instance.CloseShop();
+        });
+        sellButton.onClick.AddListener(() =>
+        {
+            UIManager.Instance.PlayClickSound();
+            OnSell();
+        });
     }
 
     private void OnSell()

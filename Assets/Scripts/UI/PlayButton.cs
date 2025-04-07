@@ -9,6 +9,7 @@ public class PlayButton : MonoBehaviour
     {
         playButton.onClick.AddListener(() =>
         {
+            UIManager.Instance.PlayClickSound();
             SceneSwitcher.Instance.GoToShop();
         });
     }

@@ -5,6 +5,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float speed = 5f; // Speed of the player
     [SerializeField] private float jumpForce = 5f; // Jump force of the player
+    [SerializeField] private AudioSource jumpSound;
     private Rigidbody2D rb; // Reference to the Rigidbody2D component
     private PlayerInput playerInput; // Reference to the PlayerInput component
     private InputAction moveAction; // Reference to the Move action
@@ -56,6 +57,7 @@ public class PlayerMovement : MonoBehaviour
         if (isGrounded)
         {
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            jumpSound.Play();
         }
     }
 
