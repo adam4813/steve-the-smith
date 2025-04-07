@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 719e8fa3d54147e98c62bc4e0b25dce9, type: 3}
+  m_Name: CopperIngot
+  m_EditorClassIdentifier: 
+  ingotName: Copper Ingot
+  ingotSprite: {fileID: 6775540692180413199, guid: e90acf264ea902c4fb766185add4cabf, type: 3}
+  ingotValue: 10
+  oreCount: 4
