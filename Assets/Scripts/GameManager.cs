@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private List<OreScriptableObject> ores;
     [SerializeField] private List<IngotScriptableObject> ingots;
     [SerializeField] private int initialDurability = 100;
+    [SerializeField] private int initialMoney = 100;
 
     private Dictionary<OreScriptableObject, int> oreCounts;
     private Dictionary<IngotScriptableObject, int> ingotCounts;
@@ -16,6 +17,7 @@ public class GameManager : MonoBehaviour
 
     public List<OreScriptableObject> OresList => ores;
     public List<IngotScriptableObject> IngotsList => ingots;
+    public int Money { get; private set; }
 
     private void Awake()
     {
@@ -34,6 +36,7 @@ public class GameManager : MonoBehaviour
     {
         durability = initialDurability;
         maxDurability = initialDurability;
+        Money = initialMoney;
         oreCounts = new Dictionary<OreScriptableObject, int>();
         foreach (var ore in ores)
         {
@@ -86,6 +89,18 @@ public class GameManager : MonoBehaviour
         ingotCounts[ingotScriptableObject] -= i;
     }
 
+    public void AddMoney(int amount)
+    {
+        Money += amount;
+        UIManager.Instance.MoneyCount.SetMoney(Money);
+    }
+
+    public void RemoveMoney(int amount)
+    {
+        Money -= amount;
+        UIManager.Instance.MoneyCount.SetMoney(Money);
+    }
+
     public void SetMaxDurability(int newMaxDurability)
     {
         maxDurability = newMaxDurability;
@@ -119,6 +134,11 @@ public class GameManager : MonoBehaviour
         {
             SetMaxDurability(maxDurability);
             SetDurability(durability);
+        }
+
+        if (UIManager.Instance.MoneyCount)
+        {
+            UIManager.Instance.MoneyCount.SetMoney(Money);
         }
     }
 

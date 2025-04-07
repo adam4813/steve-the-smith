@@ -22,5 +22,6 @@ public class ShopPanel : MonoBehaviour
         GameManager.Instance.RemoveIngot(ingotSo, 1);
         UIManager.Instance.IngotList.UpdateIngotCount(ingotSo);
         ingotSelectList.UpdateIngotSelectButton(ingotSo);
+        GameManager.Instance.AddMoney(ingotSo.ingotValue);
     }
 }

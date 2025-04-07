@@ -31,7 +31,7 @@ public class Pickaxe : MonoBehaviour
     private Vector3Int GetUpTilePosition()
     {
         var tilePosition = stoneMap.WorldToCell(playerMovement.gameObject.transform.position);
-        tilePosition.x += playerMovement.IsFacingRight() ? 1 : -1;
+        //tilePosition.x += playerMovement.IsFacingRight() ? 1 : -1;
         tilePosition.y += 1;
         return tilePosition;
     }
@@ -39,7 +39,7 @@ public class Pickaxe : MonoBehaviour
     private Vector3Int GetDownTilePosition()
     {
         var tilePosition = stoneMap.WorldToCell(playerMovement.gameObject.transform.position);
-        tilePosition.x += playerMovement.IsFacingRight() ? 1 : -1;
+        //tilePosition.x += playerMovement.IsFacingRight() ? 1 : -1;
         tilePosition.y -= 1;
         return tilePosition;
     }
