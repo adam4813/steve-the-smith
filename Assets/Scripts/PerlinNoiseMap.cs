@@ -52,7 +52,7 @@ public class PerlinNoiseMap : MonoBehaviour
         var map = GenerateNoiseMap(oreModifier, .65f);
         var halfWidth = width / 2;
 
-        for (var y = 0; y < height; y++)
+        for (var y = 0; y < height - 3; y++)
         {
             var row = -y + caveEntranceBottom;
 
@@ -110,6 +110,11 @@ public class PerlinNoiseMap : MonoBehaviour
 
         // Create landing spot for the player
         FillStoneTile(landingRow, -2, 2);
+        // Make the bottom solid
+        for (var i = -1; i < 5; i++)
+        {
+            FillStoneTile(-height + caveEntranceBottom - i, -halfWidth, halfWidth);
+        }
     }
 
     private int[][] GenerateNoiseMap(float modifier, float amplifier = 1.2f)

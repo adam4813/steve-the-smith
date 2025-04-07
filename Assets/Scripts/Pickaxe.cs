@@ -8,6 +8,7 @@ public class Pickaxe : MonoBehaviour
     private const int StoneHardness = 1;
     private const int SideEdge = 8;
     private const int TopEdge = 4;
+    [SerializeField] private int maxDepth = 250;
     [SerializeField] private float cooldown = 0.5f;
     [SerializeField] private Tilemap stoneMap;
     [SerializeField] private Tilemap oreMap;
@@ -46,7 +47,7 @@ public class Pickaxe : MonoBehaviour
 
     private TileBase GetTargetTile(Vector3Int tilePosition)
     {
-        if (tilePosition.x is >= SideEdge or < -SideEdge || tilePosition.y >= TopEdge)
+        if (tilePosition.x is >= SideEdge or < -SideEdge || tilePosition.y >= TopEdge || tilePosition.y < -maxDepth)
         {
             return null;
         }
