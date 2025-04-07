@@ -1,8 +1,11 @@
+using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Random = UnityEngine.Random;
 
 public class PerlinNoiseMap : MonoBehaviour
 {
+    public static PerlinNoiseMap Instance { get; private set; } // Singleton instance of the class
     public int width = 18; // Width of the noise map
     public int height = 1000; // Height of the noise map
     [SerializeField] private Tilemap backgroundTilemap; // Reference to the Tilemap component
@@ -12,24 +15,72 @@ public class PerlinNoiseMap : MonoBehaviour
     [SerializeField] private TileBase stoneTile; // Tile to use for the foreground
     [SerializeField] private int caveEntranceTop = 10; // Height of the cave entrance
     [SerializeField] private int caveEntranceBottom = 4; // Height of the cave entrance
+    [SerializeField, Range(0, 1)] private float modifier = 0.4f; // Modifier for the Perlin noise function
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Awake()
     {
-        // Generate the noise map
-        GenerateNoiseMap();
+        if (Instance == null)
+        {
+            Instance = this; // Set the singleton instance
+        }
+        else
+        {
+            Destroy(gameObject); // Destroy duplicate instances
+        }
     }
 
     public void Init()
     {
         GenerateBackgroundLayer();
         GenerateCaveEntrance();
+        GenerateNoiseMap();
 
         FillStoneTile(0, -width / 2, width / 2);
     }
 
     private void GenerateNoiseMap()
     {
+        var seed = Random.Range(-10000, 100000);
+        var map = new int[width][];
+        for (var index = 0; index < width; index++)
+        {
+            map[index] = new int[height];
+        }
+
+        for (var x = 0; x < width; x++)
+        {
+            for (var y = 0; y < height; y++)
+            {
+                var sample = Mathf.PerlinNoise(x * modifier + seed, y * modifier + seed);
+                map[x][y] = Mathf.RoundToInt(sample * 1.2f ) == 1 ? 2 : 1;
+            }
+        }
+
+        var halfWidth = width / 2;
+        var landingRow = caveEntranceBottom - 3;
+
+        for (var y = 0; y < height; y++)
+        {
+            var row = -y + caveEntranceBottom;
+            FillStoneTile(row, -halfWidth, -halfWidth + 3);
+            FillStoneTile(row, halfWidth - 3, halfWidth);
+
+            if (row >= landingRow - 1) // Don't generate the top 2 rows, so the player has a landing spot
+            {
+                continue;
+            }
+
+            for (var x = 2; x < width - 2; x++)
+            {
+                if (map[x][y] == 2)
+                {
+                    stoneTilemap.SetTile(new Vector3Int(x - halfWidth, row, 0), stoneTile);
+                }
+            }
+        }
+
+        // Create landing spot for the player
+        FillStoneTile(landingRow, -2, 2);
     }
 
     private void GenerateBackgroundLayer()

@@ -621,6 +621,7 @@ MonoBehaviour:
   stoneTile: {fileID: 11400000, guid: a772a9039e5373546b018673b106bb99, type: 2}
   caveEntranceTop: 10
   caveEntranceBottom: 4
+  modifier: 0.4
 --- !u!1 &676496756
 GameObject:
   m_ObjectHideFlags: 0
@@ -11578,10 +11579,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 152007490340507181, guid: 458f5201158cd0c4c9a20efbf1e234c2, type: 3}
-      propertyPath: perlinNoiseMap
-      value: 
-      objectReference: {fileID: 634734312}
     - target: {fileID: 4105827634177114652, guid: 458f5201158cd0c4c9a20efbf1e234c2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

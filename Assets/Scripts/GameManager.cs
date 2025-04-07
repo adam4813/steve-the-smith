@@ -7,7 +7,6 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private List<OreScriptableObject> ores;
     [SerializeField] private int initialDurability = 100;
-    [SerializeField] private PerlinNoiseMap perlinNoiseMap;
 
     private Dictionary<OreScriptableObject, int> oreCounts;
     private PlayerMovement player;
@@ -100,7 +99,7 @@ public class GameManager : MonoBehaviour
 
         player.gameObject.SetActive(false);
         spawnPoint = player.transform.position;
-        //perlinNoiseMap.Init();
+        PerlinNoiseMap.Instance.Init();
         player.gameObject.SetActive(true);
     }
 
