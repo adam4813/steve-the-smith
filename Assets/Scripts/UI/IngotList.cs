@@ -17,21 +17,21 @@ public class IngotList : MonoBehaviour
         {
             var ingotCount = Instantiate(ingotCountPrefab, transform);
             ingotCount.SetIngotScriptableObject(ingot);
-            ingotCount.UpdateOreCount();
+            ingotCount.UpdateIngotCount();
             ingotCounts[ingot] = ingotCount;
         });
     }
 
     public void UpdateIngotCount(IngotScriptableObject oreScriptableObject)
     {
-        ingotCounts[oreScriptableObject].UpdateOreCount();
+        ingotCounts[oreScriptableObject].UpdateIngotCount();
     }
 
     public void UpdateIngotCounts()
     {
-        foreach (var oreSelectButton in ingotCounts.Values)
+        foreach (var ingotCount in ingotCounts.Values)
         {
-            oreSelectButton.UpdateOreCount();
+            ingotCount.UpdateIngotCount();
         }
     }
 }

@@ -12,10 +12,10 @@ public class IngotCount : MonoBehaviour
     {
         ingotScriptableObject = ingot;
         ingotImage.sprite = ingot.ingotSprite;
-        UpdateOreCount();
+        UpdateIngotCount();
     }
 
-    public void UpdateOreCount()
+    public void UpdateIngotCount()
     {
         var ingotCount = GameManager.Instance.GetIngotCount(ingotScriptableObject);
         ingotCountText.text = ingotCount.ToString();

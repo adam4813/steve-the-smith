@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class ShopUIManager : MonoBehaviour
@@ -6,19 +7,31 @@ public class ShopUIManager : MonoBehaviour
 
     [SerializeField] private GameObject panels;
     [SerializeField] private SmeltPanel smeltPanel;
+    [SerializeField] private ShopPanel shopPanel;
 
     private void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
-            panels.SetActive(false);
-            smeltPanel.gameObject.SetActive(false);
         }
         else
         {
             Destroy(gameObject);
         }
+    }
+
+    private void Start()
+    {
+        panels.SetActive(false);
+        smeltPanel.gameObject.SetActive(false);
+        shopPanel.gameObject.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        smeltPanel.gameObject.SetActive(false);
+        shopPanel.gameObject.SetActive(false);
     }
 
     public void OpenSmelter()
@@ -31,5 +44,17 @@ public class ShopUIManager : MonoBehaviour
     {
         panels.SetActive(false);
         smeltPanel.gameObject.SetActive(false);
+    }
+
+    public void OpenShop()
+    {
+        panels.SetActive(true);
+        shopPanel.gameObject.SetActive(true);
+    }
+
+    public void CloseShop()
+    {
+        panels.SetActive(false);
+        shopPanel.gameObject.SetActive(false);
     }
 }
