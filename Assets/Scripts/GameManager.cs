@@ -10,7 +10,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int initialDurability = 100;
     [SerializeField] private int initialMoney = 100;
 
-    private Dictionary<OreScriptableObject, int> oreCounts;
     private Dictionary<IngotScriptableObject, int> ingotCounts;
     private int durability;
 
@@ -18,6 +17,8 @@ public class GameManager : MonoBehaviour
     public List<IngotScriptableObject> IngotsList => ingots;
     public int Money { get; private set; }
     public int MaxDurability { get; private set; }
+    public Dictionary<OreScriptableObject, int> OreCount { get; private set; }
+    public Dictionary<OreScriptableObject, int> MineOreCount { get; private set; }
 
     private void Awake()
     {
@@ -37,10 +38,16 @@ public class GameManager : MonoBehaviour
         durability = initialDurability;
         MaxDurability = initialDurability;
         Money = initialMoney;
-        oreCounts = new Dictionary<OreScriptableObject, int>();
+        OreCount = new Dictionary<OreScriptableObject, int>();
         foreach (var ore in ores)
         {
-            oreCounts[ore] = 0;
+            OreCount[ore] = 0;
+        }
+
+        MineOreCount = new Dictionary<OreScriptableObject, int>();
+        foreach (var ore in ores)
+        {
+            MineOreCount[ore] = 0;
         }
 
         ingotCounts = new Dictionary<IngotScriptableObject, int>();
@@ -65,7 +72,7 @@ public class GameManager : MonoBehaviour
         Money = PlayerPrefs.GetInt("money", initialMoney);
         foreach (var ore in ores)
         {
-            oreCounts[ore] = PlayerPrefs.GetInt(ore.name, 0);
+            OreCount[ore] = PlayerPrefs.GetInt(ore.name, 0);
         }
 
         foreach (var ingot in ingots)
@@ -81,7 +88,7 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt("money", Money);
         foreach (var ore in ores)
         {
-            PlayerPrefs.SetInt(ore.name, oreCounts[ore]);
+            PlayerPrefs.SetInt(ore.name, OreCount[ore]);
         }
 
         foreach (var ingot in ingots)
@@ -92,20 +99,20 @@ public class GameManager : MonoBehaviour
 
     public void AddOre(OreScriptableObject oreScriptableObject, int i)
     {
-        oreCounts[oreScriptableObject] += i;
+        MineOreCount[oreScriptableObject] += i;
 
         UIManager.Instance.OreList.UpdateOreCount(oreScriptableObject);
     }
 
     public void RemoveOre(OreScriptableObject oreScriptableObject, int i)
     {
-        oreCounts[oreScriptableObject] -= i;
+        OreCount[oreScriptableObject] -= i;
         UIManager.Instance.OreList.UpdateOreCount(oreScriptableObject);
     }
 
     public int GetOreCount(OreScriptableObject ore)
     {
-        return oreCounts[ore];
+        return OreCount[ore];
     }
 
     public void AddIngot(IngotScriptableObject ingotScriptableObject, int i)
@@ -149,7 +156,7 @@ public class GameManager : MonoBehaviour
         {
             UIManager.Instance.DeathPanel.gameObject.SetActive(true);
         }
-        else if ((float)durability / MaxDurability < 0.5f)
+        else if ((float)durability / MaxDurability < 0.10f)
         {
             UIManager.Instance.DurabilityWarning.SetActive(true);
         }
@@ -197,5 +204,26 @@ public class GameManager : MonoBehaviour
         player.gameObject.SetActive(false);
         PerlinNoiseMap.Instance.Init();
         player.gameObject.SetActive(true);
+    }
+
+    public void SendOreToShop()
+    {
+        foreach (var ore in ores)
+        {
+            OreCount[ore] += MineOreCount[ore];
+        }
+
+        ClearMineOre();
+
+        UIManager.Instance.OreList.UpdateOreCounts();
+        UIManager.Instance.SendOreToShopPanel.gameObject.SetActive(false);
+    }
+
+    public void ClearMineOre()
+    {
+        foreach (var ore in ores)
+        {
+            MineOreCount[ore] = 0;
+        }
     }
 }

@@ -5,17 +5,15 @@ public class DepthCount : MonoBehaviour
 {
     [SerializeField] private int startingDepth ;
     [SerializeField] private TMP_Text depthText;
+    [SerializeField] private int portalInterval = 20;
     private GameObject player;
     private int maxDepth = -1;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = FindFirstObjectByType<PlayerMovement>().gameObject;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (!player) return;
@@ -24,5 +22,7 @@ public class DepthCount : MonoBehaviour
         maxDepth = Mathf.Min(Mathf.RoundToInt(playerPosition.y) - startingDepth, maxDepth);
 
         depthText.text = Mathf.Abs(maxDepth).ToString();
+
+        UIManager.Instance.PortalButton.SetPortalCount(Mathf.FloorToInt((float)Mathf.Abs(maxDepth) / portalInterval));
     }
 }

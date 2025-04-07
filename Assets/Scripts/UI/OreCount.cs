@@ -17,7 +17,15 @@ public class OreCount : MonoBehaviour
 
     public void UpdateOreCount()
     {
-        var oreCount = GameManager.Instance.GetOreCount(oreScriptableObject);
+        var oreCount = GameManager.Instance.OreCount[oreScriptableObject];
+        var mineOreCount = GameManager.Instance.MineOreCount[oreScriptableObject];
+
+        if (mineOreCount > 0)
+        {
+            oreCountText.text = $"{oreCount} (+{mineOreCount})";
+            return;
+        }
+
         oreCountText.text = oreCount.ToString();
     }
 }

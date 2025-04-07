@@ -8,6 +8,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private MoneyCount moneyCount;
     [SerializeField] private DeathPanel deathPanel;
     [SerializeField] private GameObject durabilityWarning;
+    [SerializeField] private PortalButton portalButton;
+    [SerializeField] private SendOreToShopPanel sendOreToShopPanel;
 
     public DurabilityMeter DurabilityMeter => durabilityMeter;
     public OreList OreList => oreList;
@@ -15,6 +17,8 @@ public class UIManager : MonoBehaviour
     public MoneyCount MoneyCount => moneyCount;
     public DeathPanel DeathPanel => deathPanel;
     public GameObject DurabilityWarning => durabilityWarning;
+    public PortalButton PortalButton => portalButton;
+    public SendOreToShopPanel SendOreToShopPanel => sendOreToShopPanel;
 
     public static UIManager Instance { get; private set; }
 

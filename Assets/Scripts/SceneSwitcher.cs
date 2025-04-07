@@ -66,6 +66,7 @@ public class SceneSwitcher : MonoBehaviour
 
     private IEnumerator LoadShopScene()
     {
+        GameManager.Instance.ClearMineOre();
         GameManager.Instance.SetDurability(GameManager.Instance.MaxDurability);
         GameManager.Instance.SaveState();
         var sceneLoaded = SceneManager.LoadSceneAsync(shopScene.Name);
