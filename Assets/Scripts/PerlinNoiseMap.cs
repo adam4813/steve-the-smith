@@ -38,8 +38,6 @@ public class PerlinNoiseMap : MonoBehaviour
         GenerateCaveEntrance();
         GenerateStoneLayer();
         GenerateOreLayer();
-
-        stoneTilemap.gameObject.GetComponent<TilemapCollider2D>().ProcessTilemapChanges();
     }
 
     private void ClearTilemaps()
