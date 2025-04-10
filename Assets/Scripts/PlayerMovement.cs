@@ -5,7 +5,12 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float speed = 5f; // Speed of the player
     [SerializeField] private float jumpForce = 5f; // Jump force of the player
+    [SerializeField] private float wallJumpForce = 5f; // Wall jump force
     [SerializeField] private AudioSource jumpSound;
+    [SerializeField] private LayerMask groundLayer; // Layer for ground detection
+    [SerializeField] private float groundCheckDistance = 0.1f; // Distance for ground check
+    [SerializeField] private float wallCheckDistance = 0.1f; // Distance for wall check
+
     private Rigidbody2D rb; // Reference to the Rigidbody2D component
     private PlayerInput playerInput; // Reference to the PlayerInput component
     private InputAction moveAction; // Reference to the Move action
@@ -13,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector2 moveInput; // Store movement input
     private bool isGrounded; // Check if the player is grounded
+    private bool isTouchingWall; // Check if the player is touching a wall
     private bool facingRight = true; // Check if the player is facing right
 
     private void OnEnable()
@@ -59,6 +65,19 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             jumpSound.Play();
         }
+        else if (isTouchingWall)
+        {
+            // Wall jump logic
+            var wallJumpDirection = facingRight ? Vector2.left : Vector2.right;
+            rb.AddForce((Vector2.up + wallJumpDirection) * wallJumpForce, ForceMode2D.Impulse);
+            jumpSound.Play();
+
+            if ((facingRight && wallJumpDirection == Vector2.left) ||
+                (!facingRight && wallJumpDirection == Vector2.right))
+            {
+                Flip();
+            }
+        }
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -72,16 +91,10 @@ public class PlayerMovement : MonoBehaviour
     {
         // Move the player
         rb.linearVelocity = new Vector2(moveInput.x * speed, rb.linearVelocity.y);
-    }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        isGrounded = collision.contacts[0].normal.y > 0.5f;
-    }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        isGrounded = collision.contacts.Length > 0 && collision.contacts[0].normal.y > 0.5f;
+        isGrounded = Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, groundLayer);
+        var direction = facingRight ? Vector2.right : Vector2.left;
+        isTouchingWall = Physics2D.Raycast(transform.position, direction, wallCheckDistance, groundLayer);
     }
 
     public bool IsFacingRight()

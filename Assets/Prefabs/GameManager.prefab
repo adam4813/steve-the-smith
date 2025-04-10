@@ -55,7 +55,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: eeb1679f99699aa40a4850e68807ffb3, type: 2}
   - {fileID: 11400000, guid: fadb0d04f6b9b3f43be37f2ed61ec194, type: 2}
   - {fileID: 11400000, guid: 5ba55e22b9d01134385808271de33ce1, type: 2}
-  initialDurability: 100
+  initialDurability: 25
+  initialMoney: 0
 --- !u!114 &3224548728090237737
 MonoBehaviour:
   m_ObjectHideFlags: 0

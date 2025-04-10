@@ -330,3 +330,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingDepth: 0
   depthText: {fileID: 8278345732092978109}
+  portalInterval: 10
