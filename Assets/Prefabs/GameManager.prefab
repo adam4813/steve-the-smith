@@ -55,8 +55,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: eeb1679f99699aa40a4850e68807ffb3, type: 2}
   - {fileID: 11400000, guid: fadb0d04f6b9b3f43be37f2ed61ec194, type: 2}
   - {fileID: 11400000, guid: 5ba55e22b9d01134385808271de33ce1, type: 2}
+  pickaxeUpgrades:
+  - {fileID: 11400000, guid: 00854739929ec1843843cf826a00525b, type: 2}
+  - {fileID: 11400000, guid: 00b60269e291ef549bf602c0a25eb2f9, type: 2}
+  - {fileID: 11400000, guid: 6ba9ee7b80ad1b440920c4a4437c7595, type: 2}
+  - {fileID: 11400000, guid: dd892332081a0f24088d07c4b05e7d39, type: 2}
+  - {fileID: 11400000, guid: 30c373f839fa80b46922d1ec47933108, type: 2}
   initialDurability: 25
   initialMoney: 0
+  startingPickaxe: {fileID: 11400000, guid: 00854739929ec1843843cf826a00525b, type: 2}
 --- !u!114 &3224548728090237737
 MonoBehaviour:
   m_ObjectHideFlags: 0

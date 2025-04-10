@@ -12117,6 +12117,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6958073547746713361, guid: 401b7a62ff1bd924a89be6c5d1ce9d44, type: 3}
+      propertyPath: leaveMinePanel
+      value: 
+      objectReference: {fileID: 2320213626259559897}
     - target: {fileID: 7001111186825051189, guid: 401b7a62ff1bd924a89be6c5d1ce9d44, type: 3}
       propertyPath: m_Name
       value: DeathPanel

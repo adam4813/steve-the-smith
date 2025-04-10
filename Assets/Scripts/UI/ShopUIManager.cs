@@ -8,6 +8,7 @@ public class ShopUIManager : MonoBehaviour
     [SerializeField] private GameObject panels;
     [SerializeField] private SmeltPanel smeltPanel;
     [SerializeField] private ShopPanel shopPanel;
+    [SerializeField] private UpgradePanel upgradePanel;
 
     private void Awake()
     {
@@ -56,5 +57,17 @@ public class ShopUIManager : MonoBehaviour
     {
         panels.SetActive(false);
         shopPanel.gameObject.SetActive(false);
+    }
+
+    public void OpenUpgradePanel()
+    {
+        panels.SetActive(true);
+        upgradePanel.gameObject.SetActive(true);
+    }
+
+    public void CloseUpgradePanel()
+    {
+        panels.SetActive(false);
+        upgradePanel.gameObject.SetActive(false);
     }
 }

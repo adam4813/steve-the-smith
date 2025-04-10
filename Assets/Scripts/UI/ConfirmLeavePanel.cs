@@ -6,8 +6,7 @@ public class ConfirmLeavePanel : MonoBehaviour
     [SerializeField] private Button yesButton;
     [SerializeField] private Button cancelButton;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         yesButton.onClick.AddListener(() =>
         {

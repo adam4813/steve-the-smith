@@ -43,5 +43,7 @@ public class SmeltPanel : MonoBehaviour
             UIManager.Instance.IngotList.UpdateIngotCount(ingotSo);
             oreSelectList.UpdateOreSelectButton(ingredient.ore);
         });
+
+        GameManager.Instance.SaveState();
     }
 }

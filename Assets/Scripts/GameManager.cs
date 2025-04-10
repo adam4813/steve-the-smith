@@ -7,16 +7,20 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private List<OreScriptableObject> ores;
     [SerializeField] private List<IngotScriptableObject> ingots;
+    [SerializeField] private List<PickaxeUpgradeScriptableObject> pickaxeUpgrades;
     [SerializeField] private int initialDurability = 100;
     [SerializeField] private int initialMoney = 100;
+    [SerializeField] private PickaxeUpgradeScriptableObject startingPickaxe;
 
+    private Dictionary<int, PickaxeUpgradeScriptableObject> pickaxeLevels;
     private Dictionary<IngotScriptableObject, int> ingotCounts;
     private int durability;
 
     public List<OreScriptableObject> OresList => ores;
     public List<IngotScriptableObject> IngotsList => ingots;
     public int Money { get; private set; }
-    public int MaxDurability { get; private set; }
+    public int MaxDurability => CurrentPickaxe.maxDurability;
+    public PickaxeUpgradeScriptableObject CurrentPickaxe { get; private set; }
     public Dictionary<OreScriptableObject, int> OreCount { get; private set; }
     public Dictionary<OreScriptableObject, int> MineOreCount { get; private set; }
 
@@ -35,8 +39,8 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        durability = initialDurability;
-        MaxDurability = initialDurability;
+        CurrentPickaxe = startingPickaxe;
+        durability = CurrentPickaxe.maxDurability;
         Money = initialMoney;
         OreCount = new Dictionary<OreScriptableObject, int>();
         foreach (var ore in ores)
@@ -56,6 +60,12 @@ public class GameManager : MonoBehaviour
             ingotCounts[ingot] = 0;
         }
 
+        pickaxeLevels = new Dictionary<int, PickaxeUpgradeScriptableObject>();
+        foreach (var upgrade in pickaxeUpgrades)
+        {
+            pickaxeLevels[upgrade.upgradeLevel] = upgrade;
+        }
+
         LoadState();
 
         if (UIManager.Instance != null)
@@ -67,8 +77,8 @@ public class GameManager : MonoBehaviour
 
     public void LoadState()
     {
-        durability = PlayerPrefs.GetInt("durability", initialDurability);
-        MaxDurability = PlayerPrefs.GetInt("max durability", initialDurability);
+        CurrentPickaxe = pickaxeLevels[PlayerPrefs.GetInt("pickaxe level", 0)];
+        durability = PlayerPrefs.GetInt("durability", CurrentPickaxe.maxDurability);
         Money = PlayerPrefs.GetInt("money", initialMoney);
         foreach (var ore in ores)
         {
@@ -84,7 +94,7 @@ public class GameManager : MonoBehaviour
     public void SaveState()
     {
         PlayerPrefs.SetInt("durability", durability);
-        PlayerPrefs.SetInt("max durability", MaxDurability);
+        PlayerPrefs.SetInt("pickaxe level", CurrentPickaxe.upgradeLevel);
         PlayerPrefs.SetInt("money", Money);
         foreach (var ore in ores)
         {
@@ -142,12 +152,6 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.MoneyCount.SetMoney(Money);
     }
 
-    public void SetMaxDurability(int newMaxDurability)
-    {
-        MaxDurability = newMaxDurability;
-        UIManager.Instance.DurabilityMeter.SetMaxDurability(newMaxDurability);
-    }
-
     public void SetDurability(int newDurability)
     {
         durability = newDurability;
@@ -181,7 +185,7 @@ public class GameManager : MonoBehaviour
 
         if (UIManager.Instance.DurabilityMeter)
         {
-            SetMaxDurability(MaxDurability);
+            UIManager.Instance.DurabilityMeter.SetMaxDurability(MaxDurability);
             SetDurability(durability);
         }
 
@@ -225,5 +229,22 @@ public class GameManager : MonoBehaviour
         {
             MineOreCount[ore] = 0;
         }
+    }
+
+    public PickaxeUpgradeScriptableObject GetNextPickaxeUpgrade()
+    {
+        return pickaxeLevels[CurrentPickaxe.upgradeLevel + 1];
+    }
+
+    public void UpgradePickaxe(PickaxeUpgradeScriptableObject nextUpgrade)
+    {
+        CurrentPickaxe = nextUpgrade;
+        RemoveMoney(nextUpgrade.upgradeCost);
+        durability = nextUpgrade.maxDurability;
+        nextUpgrade.ingotUpgradeCosts.ForEach(ingotUpgradeCost =>
+        {
+            RemoveIngot(ingotUpgradeCost.ingotSo, ingotUpgradeCost.count);
+        });
+        UIManager.Instance.IngotList.UpdateIngotCounts();
     }
 }
