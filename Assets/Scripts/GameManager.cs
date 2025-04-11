@@ -15,6 +15,8 @@ public class GameManager : MonoBehaviour
     private Dictionary<int, PickaxeUpgradeScriptableObject> pickaxeLevels;
     private Dictionary<IngotScriptableObject, int> ingotCounts;
     private int durability;
+    private int portalCountValue;
+    private int usedPortalCount;
 
     public List<OreScriptableObject> OresList => ores;
     public List<IngotScriptableObject> IngotsList => ingots;
@@ -23,6 +25,7 @@ public class GameManager : MonoBehaviour
     public PickaxeUpgradeScriptableObject CurrentPickaxe { get; private set; }
     public Dictionary<OreScriptableObject, int> OreCount { get; private set; }
     public Dictionary<OreScriptableObject, int> MineOreCount { get; private set; }
+    public int PortalCount => portalCountValue - usedPortalCount;
 
     private void Awake()
     {
@@ -246,5 +249,19 @@ public class GameManager : MonoBehaviour
             RemoveIngot(ingotUpgradeCost.ingotSo, ingotUpgradeCost.count);
         });
         UIManager.Instance.IngotList.UpdateIngotCounts();
+    }
+
+    public void SetPortalCount(int count)
+    {
+        portalCountValue = count;
+        UIManager.Instance.PortalButton.SetPortalCount(PortalCount);
+    }
+
+    public void UsePortalCount()
+    {
+        if (usedPortalCount >= portalCountValue) return;
+
+        usedPortalCount++;
+        UIManager.Instance.PortalButton.SetPortalCount(PortalCount);
     }
 }

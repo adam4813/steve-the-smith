@@ -8,14 +8,11 @@ public class PortalButton : MonoBehaviour
     [SerializeField] private TMP_Text portalCount;
     [SerializeField] private AudioSource portalSound;
 
-    private int portalCountValue;
-    private int usedPortalCount;
-
     private void Start()
     {
         button.onClick.AddListener(() =>
         {
-            if (usedPortalCount >= portalCountValue)
+            if (GameManager.Instance.PortalCount <= 0)
             {
                 return;
             }
@@ -26,13 +23,12 @@ public class PortalButton : MonoBehaviour
 
     public void SetPortalCount(int count)
     {
-        portalCountValue = count;
-        portalCount.text = (portalCountValue - usedPortalCount).ToString();
+        portalCount.text = count.ToString();
     }
 
     public void UseCharge()
     {
         portalSound.Play();
-        usedPortalCount++;
+        GameManager.Instance.UsePortalCount();
     }
 }

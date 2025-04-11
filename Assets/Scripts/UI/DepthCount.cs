@@ -23,6 +23,6 @@ public class DepthCount : MonoBehaviour
 
         depthText.text = Mathf.Abs(maxDepth).ToString();
 
-        UIManager.Instance.PortalButton.SetPortalCount(Mathf.FloorToInt((float)Mathf.Abs(maxDepth) / portalInterval));
+        GameManager.Instance.SetPortalCount(Mathf.FloorToInt((float)Mathf.Abs(maxDepth) / portalInterval));
     }
 }

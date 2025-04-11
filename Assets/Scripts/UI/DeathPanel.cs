@@ -1,16 +1,30 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class DeathPanel : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private Button portalButton;
+    [SerializeField] private Button leaveMineButton;
+
+    private void Start()
     {
-        
+        portalButton.onClick.AddListener(() =>
+        {
+            UIManager.Instance.PlayClickSound();
+            GameManager.Instance.SendOreToShop();
+            UIManager.Instance.PortalButton.UseCharge();
+            portalButton.gameObject.SetActive(false);
+        });
+
+        leaveMineButton.onClick.AddListener(() =>
+        {
+            UIManager.Instance.PlayClickSound();
+            SceneSwitcher.Instance.GoToShop();
+        });
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnEnable()
     {
-        
+        portalButton.gameObject.SetActive(GameManager.Instance.PortalCount > 0);
     }
 }
