@@ -48,7 +48,7 @@ public class OreSelectList : MonoBehaviour
     public void UpdateOreSelectButton(OreScriptableObject oreScriptableObject)
     {
         oreSelectButtons[oreScriptableObject].UpdateOreCount();
-        if (SelectedOreButton != oreSelectButtons[oreScriptableObject] ||
+        if (SelectedOreButton == oreSelectButtons[oreScriptableObject] &&
             GameManager.Instance.GetOreCount(oreScriptableObject) > 0) return;
 
         SelectedOreButton.SetSelected(false);

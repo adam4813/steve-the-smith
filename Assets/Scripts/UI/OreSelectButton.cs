@@ -21,7 +21,7 @@ public class OreSelectButton : MonoBehaviour
 
     public void SetSelected(bool selected)
     {
-        if (oreButton.enabled)
+        if (oreButton.interactable)
         {
             oreButton.image.color = selected ? Color.yellow : Color.white;
         }
@@ -31,7 +31,15 @@ public class OreSelectButton : MonoBehaviour
     {
         var oreCount = GameManager.Instance.GetOreCount(OreSo);
         oreCountText.text = oreCount.ToString();
-        oreButton.image.color = oreCount == 0 ? Color.red : Color.white;
-        oreButton.enabled = oreCount > 0;
+        if (oreButton.image.color == Color.yellow)
+        {
+            oreButton.image.color = oreCount > 0 ? Color.yellow : Color.red;
+        }
+        else
+        {
+            oreButton.image.color = oreCount == 0 ? Color.red : Color.white;
+        }
+
+        oreButton.interactable = oreCount > 0;
     }
 }

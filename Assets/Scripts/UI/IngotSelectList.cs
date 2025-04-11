@@ -48,7 +48,7 @@ public class IngotSelectList : MonoBehaviour
     public void UpdateIngotSelectButton(IngotScriptableObject ingotScriptableObject)
     {
         ingotSelectButtons[ingotScriptableObject].UpdateIngotCount();
-        if (SelectedIngotButton != ingotSelectButtons[ingotScriptableObject] ||
+        if (SelectedIngotButton == ingotSelectButtons[ingotScriptableObject] &&
             GameManager.Instance.GetIngotCount(ingotScriptableObject) > 0) return;
 
         SelectedIngotButton.SetSelected(false);

@@ -21,7 +21,7 @@ public class IngotSelectButton : MonoBehaviour
 
     public void SetSelected(bool selected)
     {
-        if (ingotButton.enabled)
+        if (ingotButton.interactable)
         {
             ingotButton.image.color = selected ? Color.yellow : Color.white;
         }
@@ -31,7 +31,14 @@ public class IngotSelectButton : MonoBehaviour
     {
         var ingotCount = GameManager.Instance.GetIngotCount(IngotSo);
         ingotCountText.text = ingotCount.ToString();
-        ingotButton.image.color = ingotCount == 0 ? Color.red : Color.white;
-        ingotButton.enabled = ingotCount > 0;
+        if (ingotButton.image.color == Color.yellow)
+        {
+            ingotButton.image.color = ingotCount > 0 ? Color.yellow : Color.red;
+        }
+        else
+        {
+            ingotButton.image.color = ingotCount == 0 ? Color.red : Color.white;
+        }
+        ingotButton.interactable = ingotCount > 0;
     }
 }
